@@ -1,0 +1,59 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build",
+            "command": "dotnet",
+            "type": "process",
+            "args": [
+                "publish",
+                "${workspaceFolder}/PhmLoans.Intranet.Server/PhmLoans.Intranet.Server.csproj",
+                "--configuration",
+                "Debug",
+                "/property:GenerateFullPaths=true",
+                "/consoleloggerparameters:NoSummary;ForceNoAlign"
+            ],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "type": "docker-build",
+            "label": "docker-build: debug",
+            "dependsOn": [
+                "build"
+            ],
+            "dockerBuild": {
+                "tag": "phmloans-intranet:dev",
+                "target": "base",
+                "dockerfile": "${workspaceFolder}/PhmLoans.Intranet.Server/Dockerfile",
+                "context": "${workspaceFolder}",
+                "pull": true
+            },
+            "netCore": {
+                "appProject": "${workspaceFolder}/PhmLoans.Intranet.Server/PhmLoans.Intranet.Server.csproj"
+            }
+        },
+        {
+            "type": "docker-run",
+            "label": "docker-run: debug",
+            "dependsOn": [
+                "docker-build: debug"
+            ],
+            "dockerRun": {
+                "ports": [
+                    {
+                        "hostPort": 32770,
+                        "containerPort": 8080
+                    }
+                ],
+                "env": {
+                    "ASPNETCORE_ENVIRONMENT": "Development",
+                    "ASPNETCORE_HTTP_PORTS": "8080"
+                }
+            },
+            "netCore": {
+                "appProject": "${workspaceFolder}/PhmLoans.Intranet.Server/PhmLoans.Intranet.Server.csproj",
+                "enableDebugging": true
+            }
+        }
+    ]
+}

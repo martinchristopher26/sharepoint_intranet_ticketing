@@ -1,0 +1,707 @@
+/* =========================================================================
+   Demo Mode - Simulated SharePoint Online intranet chrome
+   All rules are scoped under .sp-demo so nothing here leaks into the real
+   (production) rendering of the widget.
+   ========================================================================= */
+
+/* Full-bleed: escape the #root max-width/padding/centering from App.css/index.css */
+.sp-demo {
+    position: fixed;
+    inset: 0;
+    overflow-y: auto;
+    background: #f3f2f1;
+    color: #323130;
+    text-align: left;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.sp-demo *,
+.sp-demo *::before,
+.sp-demo *::after {
+    box-sizing: border-box;
+}
+
+.sp-demo a {
+    color: #0078d4;
+    text-decoration: none;
+}
+
+.sp-demo a:hover {
+    text-decoration: underline;
+}
+
+/* Neutralize the global dark <button> styles from index.css inside the demo */
+.sp-demo button {
+    font-family: inherit;
+    background: none;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    color: inherit;
+    cursor: pointer;
+    transition: none;
+}
+
+.sp-demo button:hover {
+    border: none;
+}
+
+/* --- Demo banner --------------------------------------------------------- */
+.sp-demo-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: #fff4ce;
+    border-bottom: 1px solid #f2d98d;
+    color: #605e2f;
+    font-size: 13px;
+    position: sticky;
+    top: 0;
+    z-index: 500;
+}
+
+.sp-demo-banner__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #d29200;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 3px rgba(210, 146, 0, 0.2);
+}
+
+.sp-demo-banner__text {
+    flex: 1;
+}
+
+.sp-demo-banner__text strong {
+    color: #8a6d00;
+}
+
+.sp-demo-banner__reset {
+    padding: 5px 12px !important;
+    background: #ffffff !important;
+    border: 1px solid #d2ba63 !important;
+    border-radius: 4px !important;
+    color: #6b5900 !important;
+    font-size: 12px !important;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sp-demo-banner__reset:hover {
+    background: #fbf3d6 !important;
+}
+
+.sp-demo-banner__close {
+    font-size: 20px !important;
+    line-height: 1;
+    color: #8a6d00 !important;
+    padding: 0 4px !important;
+}
+
+/* --- Suite / app bar ----------------------------------------------------- */
+.sp-suitebar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 48px;
+    padding: 0 12px;
+    background: #0f0f0f;
+    color: #ffffff;
+}
+
+.sp-suitebar__waffle {
+    color: #ffffff !important;
+    padding: 8px !important;
+    border-radius: 4px !important;
+    display: flex;
+}
+
+.sp-suitebar__waffle:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.sp-suitebar__product {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.sp-suitebar__search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    max-width: 468px;
+    margin: 0 12px;
+    padding: 7px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    color: #d0d0d0;
+}
+
+.sp-suitebar__search input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 13px;
+    font-family: inherit;
+}
+
+.sp-suitebar__search input::placeholder {
+    color: #c8c8c8;
+}
+
+.sp-suitebar__actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.sp-suitebar__actions button {
+    color: #ffffff !important;
+    padding: 8px !important;
+    border-radius: 4px !important;
+    display: flex;
+}
+
+.sp-suitebar__actions button:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.sp-suitebar__avatar {
+    width: 32px;
+    height: 32px;
+    margin-left: 6px;
+    border-radius: 50%;
+    background: #6264a7;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* --- Site header + nav --------------------------------------------------- */
+.sp-sitehead {
+    background: #ffffff;
+    border-bottom: 1px solid #edebe9;
+    padding: 0 24px;
+}
+
+.sp-sitehead__inner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 1204px;
+    margin: 0 auto;
+    padding: 14px 0 10px;
+}
+
+.sp-sitehead__logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #0078d4, #005a9e);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sp-sitehead__title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #201f1e;
+}
+
+.sp-sitehead__sub {
+    font-size: 12px;
+    color: #605e5c;
+}
+
+.sp-sitehead__follow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    padding: 7px 14px !important;
+    border: 1px solid #d2d0ce !important;
+    border-radius: 4px !important;
+    font-size: 13px !important;
+    font-weight: 600;
+    color: #323130 !important;
+}
+
+.sp-sitehead__follow:hover {
+    background: #f3f2f1 !important;
+}
+
+.sp-nav {
+    max-width: 1204px;
+    margin: 0 auto;
+}
+
+.sp-nav ul {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sp-nav a {
+    display: block;
+    padding: 12px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #323130;
+    border-bottom: 2px solid transparent;
+}
+
+.sp-nav a:hover {
+    text-decoration: none;
+    color: #0078d4;
+}
+
+.sp-nav .is-active a {
+    color: #0078d4;
+    border-bottom-color: #0078d4;
+}
+
+/* --- Page canvas --------------------------------------------------------- */
+.sp-canvas {
+    max-width: 1204px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.sp-demo--expanded .sp-canvas {
+    padding: 0;
+}
+
+/* Hero web part */
+.sp-hero {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    min-height: 340px;
+    display: flex;
+    align-items: flex-end;
+    box-shadow: 0 1.6px 3.6px rgba(0, 0, 0, 0.13), 0 0.3px 0.9px rgba(0, 0, 0, 0.11);
+}
+
+.sp-hero__overlay {
+    width: 100%;
+    padding: 32px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.05));
+    color: #ffffff;
+}
+
+.sp-hero__eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    background: rgba(255, 255, 255, 0.22);
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+.sp-hero__title {
+    margin: 0 0 10px;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    max-width: 760px;
+    color: #ffffff;
+}
+
+.sp-hero__excerpt {
+    margin: 0 0 12px;
+    font-size: 15px;
+    max-width: 640px;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.sp-hero__meta {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Two-column layout */
+.sp-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 24px;
+    margin-top: 24px;
+    align-items: start;
+}
+
+/* Web part shell */
+.sp-webpart {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 1.6px 3.6px rgba(0, 0, 0, 0.11), 0 0.3px 0.9px rgba(0, 0, 0, 0.09);
+}
+
+.sp-webpart__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.sp-webpart__head h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #201f1e;
+}
+
+.sp-webpart__head a {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* News grid */
+.sp-news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.sp-news-card {
+    border: 1px solid #edebe9;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+    cursor: pointer;
+    background: #fff;
+}
+
+.sp-news-card:hover {
+    box-shadow: 0 3.2px 7.2px rgba(0, 0, 0, 0.13);
+    transform: translateY(-2px);
+}
+
+.sp-news-card__img {
+    position: relative;
+    height: 120px;
+}
+
+.sp-news-card__cat {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.sp-news-card__body {
+    padding: 14px;
+}
+
+.sp-news-card__body h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #201f1e;
+    line-height: 1.3;
+}
+
+.sp-news-card__body p {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: #605e5c;
+    line-height: 1.45;
+}
+
+.sp-news-card__meta {
+    font-size: 12px;
+    color: #797775;
+}
+
+/* Quick links */
+.sp-quicklinks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+}
+
+.sp-quicklink {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid #edebe9;
+    border-radius: 6px;
+    color: #323130 !important;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.sp-quicklink:hover {
+    text-decoration: none;
+    background: #f3f9fd;
+    border-color: #c7e0f4;
+}
+
+.sp-quicklink__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    background: #eff6fc;
+    color: #0078d4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Events */
+.sp-events {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sp-event {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f3f2f1;
+}
+
+.sp-event:last-child {
+    border-bottom: none;
+}
+
+.sp-event__date {
+    width: 46px;
+    height: 46px;
+    border-radius: 6px;
+    background: #eff6fc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sp-event__day {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0078d4;
+    line-height: 1;
+}
+
+.sp-event__month {
+    font-size: 10px;
+    font-weight: 600;
+    color: #0078d4;
+    letter-spacing: 0.5px;
+}
+
+.sp-event__title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #201f1e;
+}
+
+.sp-event__time {
+    font-size: 12px;
+    color: #605e5c;
+    margin-top: 2px;
+}
+
+/* Help card */
+.sp-help-card {
+    text-align: center;
+    background: linear-gradient(135deg, #f3f9fd 0%, #eff6fc 100%);
+    border: 1px solid #d0e7f8;
+}
+
+.sp-help-card__icon {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: #0078d4;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sp-help-card h2 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 600;
+    color: #201f1e;
+}
+
+.sp-help-card p {
+    margin: 0;
+    font-size: 13px;
+    color: #605e5c;
+    line-height: 1.5;
+}
+
+/* Footer */
+.sp-footer {
+    text-align: center;
+    padding: 28px 0 16px;
+    font-size: 12px;
+    color: #797775;
+}
+
+/* --- Embedded Service Desk web part -------------------------------------
+   POPUP mode: present the widget's expanded panel as a floating help surface
+   anchored to the button (like a chat/help web part), so the SharePoint page
+   stays visible behind it. The .content element is rendered by <Ticketing />
+   only while expanded. Scoped to .sp-demo--popup so production is untouched.
+   ------------------------------------------------------------------------ */
+.sp-demo--popup .content {
+    position: fixed;
+    top: auto;
+    left: auto;
+    right: 24px;
+    bottom: 100px;
+    width: min(760px, calc(100vw - 48px));
+    min-width: 0 !important;
+    max-height: calc(100vh - 130px);
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+    z-index: 998;
+    animation: sp-widget-in 0.22s ease;
+}
+
+@keyframes sp-widget-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.sp-demo--popup .content .ticketing-container {
+    padding: 1.5rem;
+    padding-top: 3rem;
+}
+
+/* --- INLINE / full-page mode --------------------------------------------
+   Render the widget as a normal full-width web part in the page flow instead
+   of a floating popup. <Ticketing embedded /> starts expanded and never shows
+   the floating button, so only the inline panel appears.
+   ------------------------------------------------------------------------ */
+.sp-servicedesk {
+    padding: 0;
+    overflow: hidden;
+}
+
+.sp-demo--inline .content {
+    position: static;
+    inset: auto;
+    width: 100%;
+    min-width: 0 !important;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    overflow: visible;
+    z-index: auto;
+    animation: none;
+}
+
+.sp-demo--inline .ticketing-container {
+    max-width: 100%;
+    padding: 24px;
+    padding-top: 24px;
+}
+
+/* --- Popup / Full-page toggle ------------------------------------------- */
+.sp-demo-toggle {
+    display: inline-flex;
+    border: 1px solid #d2ba63;
+    border-radius: 6px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.sp-demo-toggle a {
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b5900 !important;
+    background: #ffffff;
+    text-decoration: none;
+}
+
+.sp-demo-toggle a:hover {
+    text-decoration: none;
+    background: #fbf3d6;
+}
+
+.sp-demo-toggle a.is-active {
+    background: #d29200;
+    color: #ffffff !important;
+}
+
+.sp-demo-toggle a + a {
+    border-left: 1px solid #d2ba63;
+}
+
+/* --- Responsive ---------------------------------------------------------- */
+@media (max-width: 900px) {
+    .sp-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .sp-suitebar__search {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .sp-canvas {
+        padding: 16px;
+    }
+
+    .sp-hero__title {
+        font-size: 22px;
+    }
+
+    .sp-demo .content {
+        right: 12px;
+        left: 12px;
+        bottom: 88px;
+        width: auto;
+    }
+}
