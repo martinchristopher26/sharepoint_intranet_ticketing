@@ -565,14 +565,16 @@
    ------------------------------------------------------------------------ */
 .sp-demo--popup .content {
     position: fixed;
-    top: auto;
+    top: 24px;
     left: auto;
     right: 24px;
-    bottom: 100px;
+    bottom: auto;
     width: min(760px, calc(100vw - 48px));
     min-width: 0 !important;
-    max-height: calc(100vh - 130px);
+    min-height: 0;
+    max-height: calc(100vh - 48px);
     overflow-y: auto;
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
     background: #ffffff;
