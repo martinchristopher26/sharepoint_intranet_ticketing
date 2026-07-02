@@ -1,17 +1,22 @@
 import { useState, useEffect, useMemo } from 'react';
 import './Ticketing.css';
 
-function Ticketing({ embedded = false, defaultExpanded = false }) {
+function Ticketing({
+    embedded = false,
+    defaultExpanded = false,
+    // SPFx / external-host props — when provided these override URL params.
+    // In demo mode the caller never passes these, so the URL-param path is used instead.
+    userEmail = null,
+    userToken = null,
+    sourcePage: propSourcePage = null,
+}) {
     const params = new URLSearchParams(window.location.search);
-    
-    const token = params.get('token');
 
+    const token    = userToken      ?? params.get('token');
+    const username = userEmail      ?? params.get('username') ?? 'test.user';
+    const email    = userEmail      ?? params.get('email')    ?? username;
+    const page     = propSourcePage ?? params.get('page');
 
-    console.log('?? Query params:', params);
-
-    const username = params.get('username') || 'test.user'; // Fallback for testing
-    const email = params.get('email') || username; // Use provided email, or fall back to username
-    const page = params.get('page');
     // Auto-expand (and render inline, hiding the floating button) via the `embedded`
     // prop, the `defaultExpanded` prop, or the expand/autoExpand URL params.
     const autoExpand = embedded || defaultExpanded || params.get('expand') === 'true' || params.get('autoExpand') === 'true';
@@ -40,6 +45,15 @@ function Ticketing({ embedded = false, defaultExpanded = false }) {
     const [isLoadingMore, setIsLoadingMore] = useState(false);
 
     const TICKETS_PER_PAGE = 100;
+
+    const openTickets = useMemo(
+        () => tickets.filter(t => !['resolved', 'closed'].includes((t.status ?? '').toLowerCase())),
+        [tickets]
+    );
+    const closedTickets = useMemo(
+        () => tickets.filter(t => ['resolved', 'closed'].includes((t.status ?? '').toLowerCase())),
+        [tickets]
+    );
 
     const freshworksGroups = [
         { id: 10000378619, name: "Azure Infrastructure Management" },
@@ -577,7 +591,13 @@ function Ticketing({ embedded = false, defaultExpanded = false }) {
                             className={`tab-button ${activeTab === 'tickets' ? 'active' : ''}`}
                             onClick={() => setActiveTab('tickets')}
                         >
-                            My Tickets {tickets.length > 0 && <span className="ticket-count">({tickets.length})</span>}
+                            Open Tickets {openTickets.length > 0 && <span className="ticket-count">{openTickets.length}</span>}
+                        </button>
+                        <button
+                            className={`tab-button ${activeTab === 'closed' ? 'active' : ''}`}
+                            onClick={() => setActiveTab('closed')}
+                        >
+                            Closed {closedTickets.length > 0 && <span className="ticket-count">{closedTickets.length}</span>}
                         </button>
                         <button
                             className={`tab-button ${activeTab === 'newTicket' ? 'active' : ''}`}
@@ -596,7 +616,7 @@ function Ticketing({ embedded = false, defaultExpanded = false }) {
 
                     {/* Tab Content */}
                     <div className="tab-content">
-                        {/* My Tickets Tab */}
+                        {/* Open Tickets Tab */}
                         {activeTab === 'tickets' && (
                             <div className="tickets-list-container">
                                 {/* Refresh Button */}
@@ -620,7 +640,7 @@ function Ticketing({ embedded = false, defaultExpanded = false }) {
                                         <div className="spinner"></div>
                                         <p>Loading your tickets...</p>
                                     </div>
-                                ) : tickets.length === 0 ? (
+                                ) : openTickets.length === 0 ? (
                                     <div className="empty-state">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -628,8 +648,8 @@ function Ticketing({ embedded = false, defaultExpanded = false }) {
                                             <line x1="12" y1="18" x2="12" y2="12"></line>
                                             <line x1="9" y1="15" x2="15" y2="15"></line>
                                         </svg>
-                                        <h3>No tickets found</h3>
-                                        <p>You don't have any support tickets at the moment.</p>
+                                        <h3>No open tickets</h3>
+                                        <p>You don't have any active support tickets at the moment.</p>
                                         <button
                                             className="create-ticket-button"
                                             onClick={() => setActiveTab('newTicket')}
@@ -651,7 +671,7 @@ function Ticketing({ embedded = false, defaultExpanded = false }) {
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    {tickets.map((ticket) => (
+                                                    {openTickets.map((ticket) => (
                                                         <tr key={ticket.id}>
                                                             <td className="col-id">
                                                                 <button
@@ -718,6 +738,58 @@ function Ticketing({ embedded = false, defaultExpanded = false }) {
                                             </div>
                                         )}
                                     </>
+                                )}
+                            </div>
+                        )}
+
+                        {/* Closed Tickets Tab */}
+                        {activeTab === 'closed' && (
+                            <div className="tickets-list-container">
+                                {closedTickets.length === 0 ? (
+                                    <div className="empty-state">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                        </svg>
+                                        <h3>No closed tickets</h3>
+                                        <p>Your resolved and closed tickets will appear here.</p>
+                                    </div>
+                                ) : (
+                                    <div className="tickets-table-wrapper">
+                                        <table className="tickets-table">
+                                            <thead>
+                                                <tr>
+                                                    <th className="col-id">#</th>
+                                                    <th className="col-subject">Subject</th>
+                                                    <th className="col-team">Team</th>
+                                                    <th className="col-status">Status</th>
+                                                    <th className="col-created">Created</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {closedTickets.map((ticket) => (
+                                                    <tr key={ticket.id}>
+                                                        <td className="col-id">
+                                                            <button className="ticket-number-link" onClick={() => handleTicketClick(ticket)}>#{ticket.id}</button>
+                                                        </td>
+                                                        <td className="col-subject">
+                                                            <button className="ticket-subject-link" onClick={() => handleTicketClick(ticket)} title={ticket.subject}>{ticket.subject}</button>
+                                                            {ticket.description && (
+                                                                <span className="ticket-desc-preview">
+                                                                    {ticket.description.length > 90 ? `${ticket.description.substring(0, 90)}...` : ticket.description}
+                                                                </span>
+                                                            )}
+                                                        </td>
+                                                        <td className="col-team" title={ticket.department}>{ticket.department}</td>
+                                                        <td className="col-status">
+                                                            <span className={`status-badge status-${ticket.status?.toLowerCase().replace(' ', '-')}`}>{ticket.status}</span>
+                                                        </td>
+                                                        <td className="col-created date-cell">{formatDate(ticket.createdDate)}</td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 )}
                             </div>
                         )}

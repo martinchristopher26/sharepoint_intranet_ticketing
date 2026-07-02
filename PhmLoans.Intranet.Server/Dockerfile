@@ -18,9 +18,16 @@ RUN apt-get -y install nodejs
 
 FROM with-node AS build
 ARG BUILD_CONFIGURATION=Release
+ENV NPM_CONFIG_AUDIT=false \
+	NPM_CONFIG_FUND=false
 WORKDIR /src
 COPY ["PhmLoans.Intranet.Server/PhmLoans.Intranet.Server.csproj", "PhmLoans.Intranet.Server/"]
 COPY ["phmloans.intranet.client/phmloans.intranet.client.esproj", "phmloans.intranet.client/"]
+COPY ["phmloans.intranet.client/package.json", "phmloans.intranet.client/"]
+COPY ["phmloans.intranet.client/package-lock.json", "phmloans.intranet.client/"]
+WORKDIR "/src/phmloans.intranet.client"
+RUN npm ci --no-audit --no-fund
+WORKDIR /src
 RUN dotnet restore "./PhmLoans.Intranet.Server/PhmLoans.Intranet.Server.csproj"
 COPY . .
 WORKDIR "/src/PhmLoans.Intranet.Server"

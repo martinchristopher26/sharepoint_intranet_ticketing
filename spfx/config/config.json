@@ -1,0 +1,14 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/core-build/config.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "service-desk-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/serviceDesk/ServiceDeskWebPart.js",
+          "manifest": "./src/webparts/serviceDesk/ServiceDeskWebPart.manifest.json"
+        }
+      ]
+    }
+  }
+}

@@ -32,22 +32,6 @@
     text-decoration: underline;
 }
 
-/* Neutralize the global dark <button> styles from index.css inside the demo */
-.sp-demo button {
-    font-family: inherit;
-    background: none;
-    border: none;
-    border-radius: 0;
-    padding: 0;
-    color: inherit;
-    cursor: pointer;
-    transition: none;
-}
-
-.sp-demo button:hover {
-    border: none;
-}
-
 /* --- Demo banner --------------------------------------------------------- */
 .sp-demo-banner {
     display: flex;

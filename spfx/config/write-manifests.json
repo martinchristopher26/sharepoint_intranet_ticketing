@@ -1,0 +1,4 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/core-build/write-manifests.schema.json",
+  "cdnBasePath": "<!-- SET THIS TO YOUR RAILWAY URL, e.g. https://your-app.up.railway.app -->"
+}

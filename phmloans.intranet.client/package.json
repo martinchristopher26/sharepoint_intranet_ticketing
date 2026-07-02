@@ -4,8 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "prebuild": "vite build --config vite.widget.config.js",
     "dev": "vite",
     "build": "vite build",
+    "build:widget": "vite build --config vite.widget.config.js",
     "lint": "eslint .",
     "preview": "vite preview"
   },
